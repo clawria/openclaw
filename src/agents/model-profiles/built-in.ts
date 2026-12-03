@@ -5,6 +5,7 @@ import {
   GPT5_PROMPT_CLASS,
   resolveModelProfileClasses,
 } from "../model-selection-profile-classes.js";
+import { ANTHROPIC_OPUS_55_MODEL_PROFILE } from "./anthropic-opus-5-5.generated.js";
 import { BASE_MODEL_PROFILE_YAML } from "./base.generated.js";
 import { GPT5_MODEL_PROFILE } from "./gpt-5.generated.js";
 import { OPENAI_GPT5_MODEL_PROFILE } from "./openai-gpt-5.generated.js";
@@ -15,6 +16,7 @@ const profiles = [
   parseAgentProfileV2Yaml(BASE_MODEL_PROFILE_YAML),
   GPT5_MODEL_PROFILE,
   OPENAI_GPT5_MODEL_PROFILE,
+  ANTHROPIC_OPUS_55_MODEL_PROFILE,
 ];
 const profilesWithReasoningDefault = profiles.filter(
   (profile) => profile.spec.common?.behavior?.chat?.defaults?.reasoning?.level !== undefined,
@@ -35,6 +37,10 @@ const resolvePreparedBuiltInProfile = prepareOpenClawModelProfiles(
     bindings: [
       { selector: { classId: GPT5_PROMPT_CLASS }, profileId: "openclaw/gpt-5" },
       { selector: { classId: "openclaw:openai-gpt-5" }, profileId: "openclaw/openai-gpt-5" },
+      {
+        selector: { classId: "openclaw:anthropic-opus-5-5" },
+        profileId: "openclaw/anthropic-opus-5-5",
+      },
     ],
   },
   {
@@ -44,6 +50,7 @@ const resolvePreparedBuiltInProfile = prepareOpenClawModelProfiles(
       [BASE_PROFILE_ID]: "openclaw/built-in",
       "openclaw/gpt-5": "openclaw/built-in",
       "openclaw/openai-gpt-5": "openclaw/built-in",
+      "openclaw/anthropic-opus-5-5": "openclaw/built-in",
     },
   },
 );
